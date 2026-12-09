@@ -1,177 +1,35 @@
-# HAVI Supply Chain Data Visualization Competition  
-**Third OMIS Department Data Visualization Competition – Sponsored by HAVI**  
-Northern Illinois University  
+# HAVI Supply Chain Data Visualization Competition
 
-🏆 First Place Winner  
+**First-place team project · Third OMIS Department Data Visualization Competition · Northern Illinois University**
 
----
+A supply chain analytics case study examining the flow of ingredients from suppliers through distribution centers to quick service restaurants. The deliverables translate operational data into an executive dashboard and a five-minute presentation focused on inventory alignment, supplier reconciliation, and excess delivery.
 
-## Project Overview
+## Start with the deliverables
 
-This project was developed for the Third OMIS Department Data Visualization Competition sponsored by HAVI’s Global Planning & Analytics team.
+- [Dashboard export](HaviDataVizCompDashBoards.pdf): the visual presentation of findings.
+- [Presentation notes](havi.txt): the business questions, calculations, and recommendations.
+- [Analysis tables](Havi%20comp%20new%20data%20sets/): inventory gaps, supplier performance, and waste-analysis extracts.
 
-The objective was to analyze and visualize a multi-echelon Quick Service Restaurant (QSR) supply chain to identify inefficiencies, demand fluctuations, and optimization opportunities across:
+## Business questions and approach
 
-- Suppliers  
-- Distribution Centers (DCs)  
-- Restaurants  
+| Question | Analysis | Decision supported |
+| --- | --- | --- |
+| Are restaurants receiving the right quantities? | Compare receipts with expected ingredient usage derived from sales and recipes | Identify over-delivery and improve replenishment alignment |
+| Do supplier shipments reconcile with DC receipts? | Compare quantities across supply chain stages | Investigate reporting or timing discrepancies |
+| Where does excess supply concentrate? | Summarize overages by restaurant and product | Prioritize waste-reduction opportunities |
 
-The final deliverable was an interactive dashboard and a 5-minute executive presentation outlining insights and strategic recommendations.
+The project uses Python/pandas for analytical preparation and Power BI for dashboarding and executive storytelling.
 
----
+## Findings
 
-## Business Problem
+The existing project write-up reports no understocking under its expected-usage calculation, alongside recurring excess delivery. Some supplier-to-DC comparisons show negative shipment gaps, where recorded receipts exceed reported shipments.
 
-Quick Service Restaurant supply chains must carefully balance:
+These are signals for investigation. Recipe-based expected consumption and receipt differences do not, by themselves, measure realized food waste or establish the cause of a reconciliation gap.
 
-- Inventory levels  
-- Supplier production  
-- Distribution efficiency  
-- Restaurant-level demand  
-- Waste reduction  
+## What this work demonstrates
 
-Even small mismatches between supply and demand can create:
+Connecting datasets across multiple supply chain stages, defining operational KPIs, checking apparently contradictory records, and turning analysis into a clear business recommendation.
 
-- Excess inventory
-- Waste
-- Increased transportation costs
-- Forecast misalignment
+## Scope and reproducibility
 
-This project focused on three key business areas:
-
-1. Inventory Optimization  
-2. Supplier Performance  
-3. Waste Management  
-
----
-
-## Data Sources
-
-The competition provided five datasets representing different supply chain stages:
-
-- Daily Supplier Production & Shipments  
-- Daily Distribution Center Shipments & Receipts  
-- Daily Restaurant Received Orders  
-- Daily Restaurant Sales  
-- Menu Item Recipe Data  
-
-These datasets were cleaned, integrated, and engineered into a unified analytical model.
-
----
-
-## Tools & Technologies
-
-### Data Engineering & Metric Creation
-- Python (Pandas, NumPy)
-- Custom KPI calculations
-- Feature engineering for expected usage and overage detection
-
-### Visualization & Storytelling
-- Power BI
-- Interactive slicers
-- Drill-through analysis
-- Executive-focused dashboard design
-
----
-
-## Analytical Approach
-
-### 1️⃣ Inventory Optimization
-
-I calculated expected ingredient usage based on:
-
-- Menu item sales
-- Recipe percentage requirements
-
-Then compared expected usage to actual restaurant receipts.
-
-**Key Findings**
-- Understocking rate: 0%
-- Consistent over-delivery across restaurants
-
-This suggests strong stockout prevention but opportunity for tighter forecast alignment and reduced excess delivery.
-
----
-
-### 2️⃣ Supplier Performance Analysis
-
-Compared:
-- Supplier-reported shipments
-- Distribution Center recorded receipts
-
-**Key Findings**
-- Several suppliers showed negative shipment gaps  
-  (DCs recorded receiving more than reported shipped)
-
-Possible causes:
-- Reporting discrepancies  
-- Early deliveries  
-- Overproduction misalignment  
-
-This analysis identified potential bottlenecks and reconciliation gaps.
-
----
-
-### 3️⃣ Waste & Overage Analysis
-
-Identified consistent over-delivery by:
-- Restaurant
-- Product category
-
-Created:
-- Overage matrix (restaurant × product)
-- Ranked bar chart of most overstocked categories
-- KPI card showing total excess volume
-
-**Insight**
-While stockouts are avoided, excess inventory accumulation presents waste reduction opportunities.
-
----
-
-## Dashboard Features
-
-- Dynamic filtering by:
-  - Restaurant
-  - Supplier
-  - Product Category
-  - Time
-- Interactive drill-down capability
-- Clean executive layout aligned with HAVI branding
-- KPI summary cards for decision-makers
-
----
-
-## Business Impact
-
-This project demonstrates the ability to:
-
-- Translate raw operational data into executive insights
-- Quantify supply-demand mismatches
-- Identify optimization opportunities
-- Build decision-support dashboards
-- Think across multi-echelon supply chain systems
-
-The dashboard provides HAVI with a framework for:
-
-- Reducing overages
-- Improving supplier reconciliation
-- Enhancing forecast precision
-- Supporting data-driven planning decisions
-
----
-
-## Competition Details
-
-- Sponsored by HAVI Global Planning & Analytics  
-- Judged by HAVI professionals and OMIS faculty  
-- Focused on real-world QSR supply chain data  
-- Evaluated on:
-  - Informativeness & Usability
-  - Actionable Insights
-  - Creativity & Design  
-
-🏆 Awarded First Place
-
----
-
-## Repository Structure
+This repository preserves the dashboard export, presentation material, and derived analytical tables. It does not include a complete executable transformation pipeline or a native Power BI report file. Findings describe the competition analysis; no realized operating-cost savings are claimed.
